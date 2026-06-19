@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Challenges | EcoPulse AI</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="challenges-page">
+
+    <nav>
+        <h2>🌱 EcoPulse AI</h2>
+
+        <ul>
+            <li><a href="landing.html">Login</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="challenges.html">Community</a></li>
+            <li><a href="profile.html">Profile</a></li>
+        </ul>
+    </nav>
+
+    <section class="challenge-header">
+
+        <h1>🏆 Community Challenges</h1>
+
+        <p>
+            Participate in eco-friendly activities,
+            earn points and reduce your carbon footprint.
+        </p>
+
+    </section>
+
+    <div class="challenge-container">
+
+        <div class="challenge-card">
+
+            <h2>♻️ No Plastic Week</h2>
+
+            <p>
+                Avoid using single-use plastics
+                for 7 consecutive days.
+            </p>
+
+            <h3>Reward: +100 Green Points</h3>
+
+            <button onclick="joinChallenge(this)">
+                Join Challenge
+            </button>
+
+        </div>
+
+        <div class="challenge-card">
+
+            <h2>🚲 Green Commute Challenge</h2>
+
+            <p>
+                Use public transport or bicycle
+                for your daily commute.
+            </p>
+
+            <h3>Reward: +150 Green Points</h3>
+
+            <button onclick="joinChallenge(this)">
+                Join Challenge
+            </button>
+
+        </div>
+
+        <div class="challenge-card">
+
+            <h2>🌳 Plant A Tree</h2>
+
+            <p>
+                Plant a tree and upload a photo as proof of contribution.
+                
+            </p>
+
+            <h3>Reward: +200 Green Points</h3>
+
+            <button onclick="joinChallenge(this)">
+                Join Challenge
+            </button>
+
+        </div>
+
+        <div class="challenge-card">
+
+            <h2>💡 Energy Saver</h2>
+
+            <p>
+                Reduce electricity consumption
+                for one full week.
+            </p>
+
+            <h3>Reward: +120 Green Points</h3>
+
+            <button onclick="joinChallenge(this)">
+                Join Challenge
+            </button>
+
+        </div>
+
+    </div>
+    
+
+    <div class="points-card">
+
+        <h2>Total Green Points</h2>
+
+        <h1 id="points">0</h1>
+
+    </div>
+    <div class="leaderboard">
+
+        <h2>🏆 Community Leaderboard</h2>
+
+        <div class="leader">
+            <span>🥇 Alex</span>
+            <span>850 Points</span>
+        </div>
+
+        <div class="leader">
+            <span>🥈 Sarah</span>
+            <span>720 Points</span>
+        </div>
+
+        <div class="leader">
+            <span>🥉 John</span>
+            <span>680 Points</span>
+        </div>
+
+    </div>
+
+    <div class="achievements">
+
+        <h2>🥇 My Achievements</h2>
+
+        <ul id="achievementList">
+
+        </ul>
+
+    </div>
+    <div class="badge-card">
+
+        <h2>🎖 My Badge</h2>
+
+        <h3 id="badge">
+            No Badge Yet
+        </h3>
+
+    </div>
+    <div id="joinModal" class="modal">
+
+        <div class="modal-content">
+
+            <h2 id="challengeTitle">Challenge</h2>
+
+            <label>Name:</label>
+            <input type="text" id="userName">
+
+            <label>Email:</label>
+            <input type="email" id="userEmail">
+
+            <h3>Rules & Regulations</h3>
+
+            <ul>
+                <li>Complete the challenge honestly.</li>
+                <li>Upload proof if required.</li>
+                <li>Fake submissions are prohibited.</li>
+                <li>Points can only be claimed once.</li>
+            </ul>
+
+            <div class="modal-buttons">
+
+                <button onclick="confirmJoin()">
+                    Join
+                </button>
+
+                <button onclick="closeModal()">
+                    Cancel
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+let totalPoints = 0;
+let currentButton = null;
+let currentCard = null;
+let currentTask = "";
+
+function joinChallenge(button) {
+
+    let card = button.parentElement;
+
+    let challenge =
+        card.querySelector("h2").innerText;
+
+    let task = "";
+
+    if (challenge.includes("No Plastic")) {
+
+        task =
+        "Write 5 alternatives to single-use plastic";
+
+    }
+
+    else if (challenge.includes("Green Commute")) {
+
+        task =
+        "Write 3 benefits of cycling or public transport";
+
+    }
+
+    else if (challenge.includes("Energy Saver")) {
+
+        task =
+        "Write 5 ways to save electricity at home";
+
+    }
+
+    else {
+
+        return;
+    }
+    currentButton = button;
+    currentCard = card;
+    currentTask = task;
+
+    document.getElementById("challengeTitle").innerText =
+    challenge;
+
+    document.getElementById("joinModal").style.display =
+    "flex";
+
+    return;
+    
+
+    button.style.display = "none";
+
+    card.innerHTML += `
+
+        <div class="task-box">
+
+            <h4>Task</h4>
+
+            <p>${task}</p>
+
+            <textarea
+                class="task-answer"
+                rows="5"
+                placeholder="Type your answer here..."
+            ></textarea>
+
+            <br><br>
+
+            <button
+                onclick="submitTask(this)">
+                Submit Task
+            </button>
+
+        </div>
+
+    `;
+}
+function closeModal() {
+
+    document.getElementById("joinModal")
+        .style.display = "none";
+}
+
+function confirmJoin() {
+
+    let name =
+        document.getElementById("userName")
+            .value.trim();
+
+    let email =
+        document.getElementById("userEmail")
+            .value.trim();
+
+    if (!name || !email) {
+
+        alert("Please enter Name and Email");
+        return;
+    }
+
+    closeModal();
+
+    currentButton.style.display = "none";
+
+    currentCard.innerHTML += `
+
+        <div class="task-box">
+
+            <h4>Task</h4>
+
+            <p>${currentTask}</p>
+
+            <textarea
+                class="task-answer"
+                rows="5"
+                placeholder="Type your answer here..."
+            ></textarea>
+
+            <br><br>
+
+            <button onclick="submitTask(this)">
+                Submit Task
+            </button>
+
+        </div>
+    `;
+}
+function submitTask(button) {
+
+    let card =
+        button.closest(".challenge-card");
+
+    let answer =
+        card.querySelector(".task-answer")
+            .value
+            .trim();
+
+    let count =
+        answer.split("\n")
+              .filter(line => line.trim() !== "")
+              .length;
+
+    let challenge =
+        card.querySelector("h2").innerText;
+
+    if (challenge.includes("No Plastic") && count < 5) {
+        alert("Please enter 5 alternatives.");
+        return;
+    }
+
+    if (challenge.includes("Green Commute") && count < 3) {
+        alert("Please enter 3 benefits.");
+        return;
+    }
+
+    if (challenge.includes("Energy Saver") && count < 5) {
+        alert("Please enter 5 ways to save electricity.");
+        return;
+    }
+
+    let rewardText =
+        card.querySelector("h3").innerText;
+
+    let points =
+        parseInt(
+            rewardText.match(/\d+/)[0]
+        );
+
+    totalPoints += points;
+    let achievementList =
+        document.getElementById("achievementList");
+
+    achievementList.innerHTML +=
+        `<li>✅ ${challenge} Completed</li>`;
+
+    document.getElementById("points")
+        .innerText = totalPoints;
+    let badge = "🌱 Eco Beginner";
+
+    if(totalPoints >= 1000){
+
+        badge = "👑 Planet Protector";
+    }
+    else if(totalPoints >= 500){
+
+        badge = "🌳 Eco Champion";
+    }
+    else if(totalPoints >= 300){
+
+        badge = "🌿 Green Warrior";
+    }
+    else if(totalPoints >= 100){
+
+        badge = "🌱 Eco Beginner";
+    }
+    else{
+
+        badge = "No Badge Yet";
+    }
+
+document.getElementById("badge")
+    .innerText = badge;
+
+    button.innerHTML =
+        `✅ Claimed ${points} Green Points`;
+
+    button.disabled = true;
+}
+
+</script>
+
+        
+
+    
+
+</body>
+
+</html>

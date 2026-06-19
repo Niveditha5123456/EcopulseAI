@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | EcoPulse AI</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="profile-page">
+
+    <nav>
+        <h2>🌱 EcoPulse AI</h2>
+
+        <ul>
+            <li><a href="landing.html">Login</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="challenges.html">Community</a></li>
+            <li><a href="profile.html" class="active">Profile</a></li>
+        </ul>
+    </nav>
+
+    <div class="profile-container">
+
+        <h1>👤 Profile & Settings</h1>
+
+        <div class="profile-card">
+
+            <h2>User Info</h2>
+
+            <div class="profile-photo-section">
+
+                <img
+                    id="profilePreview"
+                    src="https://via.placeholder.com/120"
+                    alt="Profile Photo">
+
+                <br><br>
+
+                <input
+                    type="file"
+                    id="profilePhoto"
+                    accept="image/*"
+                    onchange="previewPhoto(event)">
+
+            </div>
+
+            <label>Name</label>
+
+            <input
+                type="text"
+                id="name"
+                value="Niveditha">
+
+            <label>Email</label>
+
+            <input
+                type="email"
+                id="email"
+                value="user@email.com">
+
+            <label>Country</label>
+
+            <input
+                type="text"
+                id="country"
+                value="India">
+
+            <button onclick="saveProfile()">
+                Save Changes
+            </button>
+
+            <p><strong>Email:</strong> user@email.com</p>
+
+            <p><strong>Country:</strong> India</p>
+
+        </div>
+
+        <div class="profile-card">
+
+            <h2>⚙ Preferences</h2>
+
+            <div class="setting">
+                <span>Dark Mode</span>
+                <label class="switch">
+                    <input type="checkbox">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="setting">
+                <span>Notifications</span>
+                <label class="switch">
+                    <input type="checkbox" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="setting">
+                <span>Weekly Reports</span>
+                <label class="switch">
+                    <input type="checkbox" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+        </div>
+
+        <div class="profile-card">
+
+            <h2>📊 Statistics</h2>
+
+            <p>
+
+                <strong>Carbon Score:</strong>
+
+                <span id="profileScore">
+                    0
+                </span>
+
+            </p>
+
+            <p><strong>Challenges Completed:</strong> 5</p>
+
+            <p><strong>Points Earned:</strong> 450</p>
+
+        </div>
+
+    </div>
+    
+
+</body>
+</html>
+

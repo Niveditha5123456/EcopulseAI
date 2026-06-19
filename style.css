@@ -1,0 +1,692 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background-image: url("https://i.postimg.cc/ZRbkYSC4/360-F-206053459-qmce-LT0MQxb0U3Xwazbu-PIahdv87P1E5.jpg");
+    background-size: cover;
+    background-attachment:fixed;
+    background-position:center;
+    background-repeat: no-repeat;
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 50px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(10px);
+}
+
+nav ul{
+    display:flex;
+    gap:25px;
+    list-style:none;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+    padding:30px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+    gap:25px;
+}
+
+.score-card,
+.calculator,
+.chart-card,
+.ai-card,
+.goal-card{
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(15px);
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 8px 32px white;
+}
+
+.score-card{
+    text-align:center;
+}
+
+.score-card h1{
+    font-size:70px;
+    color:black;
+}
+
+.calculator input{
+    width:100%;
+    margin-top:15px;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+}
+
+.calculator button{
+    width:100%;
+    margin-top:15px;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#00ff9d;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.calculator button:hover{
+    transform:scale(1.03);
+}
+
+.ai-card{
+    border-left:5px solid #00ff9d;
+}
+
+.goal-card .progress{
+    margin-top:20px;
+    width:100%;
+    height:20px;
+    background:#444;
+    border-radius:10px;
+}
+
+.progress-bar{
+    width:0%;
+    height:100%;
+    background:#00ff9d;
+    border-radius:10px;
+    transition:1s ease;
+}
+
+chart-card canvas{
+    background:white;
+    border-radius:15px;
+    padding:10px;
+}
+.landing-page body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#0f2027,#203a43,#0f2027);
+    color:white;
+}
+
+.landing-page .nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 60px;
+}
+
+.landing-page nav ul{
+    display:flex;
+    gap:25px;
+    list-style:none;
+}
+
+.landing-page nav a{
+    color:white;
+    text-decoration:none;
+}
+
+.landing-page .hero{
+    height:85vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.landing-page .hero-content h1{
+    font-size:55px;
+    margin-bottom:20px;
+    color:white;
+}
+
+.landing-page .hero-content p{
+    font-size:20px;
+    max-width:700px;
+    margin:auto;
+    margin-bottom:30px;
+    font-weight:1000;
+    color:black;
+}
+
+.landing-page .hero-btn{
+    background:#00ff9d;
+    color:white;
+    padding:15px 35px;
+    border-radius:30px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.landing-page .features{
+    padding:80px 50px;
+}
+
+.landing-page .features h2{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.landing-page .feature-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.landing-page .feature-card{
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(15px);
+    border-radius:20px;
+    padding:25px;
+    text-align:center;
+    transition:0.3s;
+}
+
+.landing-page .feature-card:hover{
+    transform:translateY(-10px);
+}
+
+.landing-page .cta{
+    text-align:center;
+    padding:80px 20px;
+}
+.challenges-page{
+    min-height:100vh;
+    color:white;
+}
+
+.challenge-header{
+    text-align:center;
+    padding:40px 20px;
+}
+
+.challenge-header h1{
+    font-size:45px;
+    margin-bottom:10px;
+}
+
+.challenge-container{
+    width:90%;
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(280px,1fr));
+
+    gap:25px;
+}
+
+.challenge-card{
+
+    background:
+    rgba(255,255,255,0.1);
+
+    backdrop-filter:
+    blur(15px);
+
+    border-radius:20px;
+
+    padding:25px;
+
+    text-align:center;
+
+    box-shadow:
+    0 8px 32px rgba(0,0,0,0.2);
+}
+
+.challenge-card h2{
+    margin-bottom:15px;
+    color:black;
+}
+
+.challenge-card p{
+    margin-bottom:15px;
+    color: black;
+    font-weight:500;
+}
+
+.challenge-card h3{
+    color: black;
+    margin-bottom:20px;
+}
+
+.challenge-card button{
+
+    background:#00ff9d;
+
+    color:black;
+
+    border:none;
+
+    padding:12px 20px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-weight:bold;
+}
+
+.challenge-card button:hover{
+    transform:scale(1.05);
+}
+
+.points-card{
+
+    width:300px;
+
+    margin:40px auto;
+
+    text-align:center;
+
+    background:
+    rgba(255,255,255,0.1);
+
+    backdrop-filter:
+    blur(15px);
+
+    border-radius:20px;
+
+    padding:25px;
+}
+
+.points-card h1{
+    font-size:60px;
+    color:black;
+}
+.points-card h2{
+    color:black;
+}
+.task-box{
+    margin-top:15px;
+    padding:15px;
+    background:#f3fff5;
+    border-radius:10px;
+}
+
+.task-box input{
+    margin-top:10px;
+}
+
+.claim-btn{
+    background:#2e7d32;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.claim-btn:hover{
+    opacity:0.9;
+}
+.task-box{
+    margin-top:15px;
+    padding:15px;
+    background:#f4fff4;
+    border-radius:10px;
+}
+
+.task-answer{
+    width:100%;
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    resize:none;
+}
+.modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+}
+
+.modal-content{
+    background:white;
+    padding:25px;
+    width:400px;
+    border-radius:12px;
+    color:black;
+}
+
+.modal-content input{
+    width:100%;
+    padding:10px;
+    margin:8px 0 15px;
+}
+
+.modal-buttons{
+    display:flex;
+    justify-content:flex-end;
+    gap:10px;
+    margin-top:20px;
+}
+
+.modal-buttons button{
+    padding:10px 20px;
+}
+.modal-content ul{
+    text-align:left;
+    padding-left:20px;
+}
+
+.modal-content h2,
+.modal-content h3,
+.modal-content label,
+.modal-content li{
+    color:black;
+}
+.leaderboard,
+.achievements,
+.badge-card{
+
+    max-width:700px;
+    margin:20px auto;
+    padding:20px;
+
+    background:white;
+
+    border-radius:15px;
+
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    color:black;
+}
+
+.leader{
+
+    display:flex;
+    justify-content:space-between;
+
+    padding:10px 0;
+
+    border-bottom:1px solid #ddd;
+}
+
+.achievements ul{
+
+    padding-left:20px;
+}
+
+.achievements li{
+
+    margin:10px 0;
+}
+.login-container{
+
+    width:350px;
+
+    margin:100px auto;
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:15px;
+
+    text-align:center;
+
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.login-container input{
+
+    width:100%;
+
+    padding:12px;
+
+    margin:10px 0;
+
+    border:1px solid #ccc;
+
+    border-radius:8px;
+}
+
+.login-container button{
+
+    width:100%;
+
+    padding:12px;
+
+    border:none;
+
+    border-radius:8px;
+
+    cursor:pointer;
+}
+.login-container{
+
+    width:350px;
+    margin:100px auto;
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:15px;
+
+    text-align:center;
+
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.login-container input{
+
+    width:100%;
+    padding:12px;
+
+    margin:10px 0;
+
+    border:1px solid #ccc;
+
+    border-radius:8px;
+}
+
+.login-container button{
+
+    width:100%;
+
+    padding:12px;
+
+    border:none;
+
+    border-radius:8px;
+
+    cursor:pointer;
+}
+.profile-container{
+
+    max-width:900px;
+
+    margin:40px auto;
+    
+    width: 85%;
+
+    padding:20px;
+}
+
+.card,
+.profile-card,
+.stats-card,
+.preferences-card {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(255,255,255,0.2);
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 8px 32px rgba(0,0,0,0.15);
+
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.setting{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin:15px 0;
+}
+
+.switch{
+
+    position:relative;
+
+    width:50px;
+
+    height:24px;
+}
+
+.switch input{
+
+    display:none;
+}
+
+.slider{
+
+    position:absolute;
+
+    cursor:pointer;
+
+    top:0;
+
+    left:0;
+
+    right:0;
+
+    bottom:0;
+
+    background:#ccc;
+
+    border-radius:24px;
+}
+
+.slider:before{
+
+    position:absolute;
+
+    content:"";
+
+    height:18px;
+
+    width:18px;
+
+    left:3px;
+
+    bottom:3px;
+
+    background:white;
+
+    border-radius:50%;
+
+    transition:0.3s;
+}
+
+input:checked + .slider{
+
+    background:#4caf50;
+}
+
+input:checked + .slider:before{
+
+    transform:translateX(26px);
+}
+.profile-photo-section{
+
+    text-align:center;
+
+    margin-bottom:20px;
+}
+
+#profilePreview{
+
+    width:120px;
+
+    height:120px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    border:4px solid #4CAF50;
+}
+h1,h2,h3{
+    color:black;
+
+    text-shadow:
+        0 0 10px rgba(255,255,255,0.5);
+
+    font-weight:700;
+    letter-spacing:1px;
+}
+
+p,label{
+    color:black;
+}
+
+body{
+    font-family:'Segoe UI',sans-serif;
+}
+button{
+    background: linear-gradient(
+        135deg,
+        #00c853,
+        #00e676
+    );
+
+    color:white;
+    border:none;
+
+    padding:12px 25px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+
+    box-shadow:
+        0 0 20px rgba(0,255,100,0.5);
+}
+#profilePreview{
+    width:140px;
+    height:140px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    border:4px solid white;
+
+    box-shadow:
+        0 0 25px rgba(255,255,255,0.6);
+}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoPulse AI</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="dashboard-page">
+
+    <nav>
+        <h2>🌱 EcoPulse AI</h2>
+
+        <ul>
+            <li><a href="landing.html">Login</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="challenges.html">Community</a></li>
+            <li><a href="profile.html">Profile</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <div class="score-card">
+            <h2>Your Carbon Score</h2>
+            <h1 id="score">100</h1>
+            <p>Start by calculating your footprint</p>
+        </div>
+
+        <div class="calculator">
+
+            <h2>Carbon Footprint Calculator</h2>
+
+            <input type="number" id="transport"
+                placeholder="Daily Travel (km)">
+
+            <input type="number" id="electricity"
+                placeholder="Electricity Usage (kWh)">
+
+            <input type="number" id="waste"
+                placeholder="Waste Generated (kg)">
+
+            <button onclick="calculateCarbon()">
+                Calculate
+            </button>
+
+            <h3 id="result"></h3>
+
+        </div>
+
+        <div class="chart-card">
+            <h2>Emission Breakdown</h2>
+            <canvas id="carbonChart"></canvas>
+        </div>
+
+        <div class="ai-card">
+
+            <h2>🤖 AI Carbon Coach</h2>
+
+            <p id="aiAdvice">
+                Reduce vehicle usage by 2 days per week to lower emissions.
+            </p>
+
+        </div>
+
+        <div class="goal-card">
+
+            <h2>🎯 Monthly Goal</h2>
+
+            <p>Reduce Carbon Footprint by 10%</p>
+
+            <div class="progress">
+                <div class="progress-bar"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
